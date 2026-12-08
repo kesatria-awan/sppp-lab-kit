@@ -33,6 +33,34 @@ It produces the same two destinations:
 
 The old SMB command remains a valid **offline fallback**. `fetch-labkit.ps1 -SourceDir <folder>` verifies a USB copy with the same hashes.
 
+## Proposed lab-guide replacement (for approval, not applied)
+
+Current v5.1 step in Lab 1A:
+
+```powershell
+net use \\<DSM>\lab-installers /user:<account>
+robocopy \\<DSM>\lab-installers\windows   C:\lab\installers /E
+robocopy \\<DSM>\lab-installers\lab-build C:\lab\build /E
+net use \\<DSM>\lab-installers /delete
+Get-ChildItem C:\lab -Recurse -File | Unblock-File
+```
+
+Proposed replacement, if the GitHub release is approved:
+
+```powershell
+# Download the bootstrap and its published hash, verify, then install.
+Invoke-WebRequest 'https://github.com/kesatria-awan/sppp-lab-kit/releases/download/v1.0.0/setup.ps1' -OutFile C:\lab-setup.ps1 -UseBasicParsing
+Invoke-WebRequest 'https://github.com/kesatria-awan/sppp-lab-kit/releases/download/v1.0.0/setup.ps1.sha256' -OutFile C:\lab-setup.ps1.sha256 -UseBasicParsing
+$want = (Get-Content C:\lab-setup.ps1.sha256).Split()[0].ToUpper()
+$got  = (Get-FileHash C:\lab-setup.ps1 -Algorithm SHA256).Hash
+if ($want -ne $got) { throw "setup.ps1 hash mismatch" }
+powershell -ExecutionPolicy Bypass -File C:\lab-setup.ps1
+```
+
+The trainer can pre-stage `setup.ps1` on the VM and hand out only the last line if the room has no GitHub access. The USB fallback is unchanged.
+
+This removes the DSM password prompt from Lab 1A. The guide's later `backup-p<nn>` step (Lab 5B) still asks for it.
+
 ## Lab-by-lab mapping
 
 | Lab | What it needs | Exact path | Provided by | Still needs DSM? |
