@@ -27,7 +27,7 @@
   GitHub owner/repo. Default kesatria-awan/sppp-lab-kit.
 
 .PARAMETER Ref
-  Release tag. Default v1.0.0.
+  Release tag. Default v1.0.1.
 
 .PARAMETER KitRoot
   Lab root. Default C:\lab. The lab guide assumes C:\lab.
@@ -51,12 +51,12 @@
   powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.0.zip -Sha256 <hash>
+  powershell -ExecutionPolicy Bypass -File .\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.1.zip -Sha256 <hash>
 #>
 [CmdletBinding()]
 param(
   [string]$Repo = 'kesatria-awan/sppp-lab-kit',
-  [string]$Ref = 'v1.0.0',
+  [string]$Ref = 'v1.0.1',
   [string]$KitRoot = 'C:\lab',
   [string]$ZipPath = '',
   [string]$Sha256 = '',
@@ -116,6 +116,9 @@ try {
     Invoke-WebRequest -Uri $assetUrl -OutFile $zipFile -UseBasicParsing -UserAgent 'sppp-lab-kit/1.0' -TimeoutSec 300
     Write-Info "Downloading the SHA-256 sidecar"
     $sidecar = (Invoke-WebRequest -Uri $shaUrl -UseBasicParsing -UserAgent 'sppp-lab-kit/1.0' -TimeoutSec 60).Content
+    # GitHub serves .sha256 assets as application/octet-stream, which PowerShell
+    # exposes as byte[]. Decode it before parsing, or every default install fails.
+    if ($sidecar -is [byte[]]) { $sidecar = [System.Text.Encoding]::UTF8.GetString($sidecar) }
     $sidecarParts = @($sidecar -split '\s+' | Where-Object { $_ })
     if ($sidecarParts.Count -eq 0) { throw "Empty SHA-256 sidecar at $shaUrl" }
     $expectedHash = $sidecarParts[0].ToLowerInvariant()

@@ -142,21 +142,25 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 | Check | Result |
 |---|---|
 | PowerShell parser on 7 scripts (pwsh 7.7) | 0 errors |
-| `build-release.ps1` on Linux | Built `dist/sppp-lab-kit-v1.0.0.zip` (45 KB) + `.sha256`; bootstrap pin gate passed |
-| Bootstrap pin gate, wrong pin | Build refused with a mismatch error |
+| `build-release.ps1` on Linux | Built `dist/sppp-lab-kit-v1.0.1.zip` (~46 KB) + `.sha256`; bootstrap pin gate passed |
+| Bootstrap pin gate, wrong pin | Build refused with a mismatch error; no artifact written |
 | Bootstrap pin, wrong value | Wrapper rejected `dist/setup.ps1` before running it |
-| Bundled release (`-IncludeWindows`) | Built 83.5 MB ZIP; included only the four pinned files; ABB excluded |
-| `setup.ps1` local ZIP + correct hash | Extracted, copied, preflight ran |
+| Bundled release (`-IncludeWindows`) | Earlier v1.0.0-tree run: 83.5 MB ZIP with only the four pinned files; ABB excluded; builder unchanged |
+| `setup.ps1` default path, GitHub binary sidecar | `.sha256` decoded from `byte[]`; ZIP `3b6c970b...` verified; READY for Lab 1A |
+| `setup.ps1` default path, v1.0.1 local octet-stream server | Candidate ZIP verified; READY for Lab 1A |
+| `setup.ps1` local ZIP + correct hash | Candidate ZIP verified; extracted, copied, preflight ran |
 | `setup.ps1` full vendor-download path | Downloaded all four vendor files over HTTPS, verified, READY for Lab 1A |
 | `setup.ps1` wrong hash | Stopped before install; no `C:\lab` created |
 | `fetch-labkit.ps1 -SourceDir` with real vendor files | 4/4 hashes + sizes verified |
-| Corrupted VC++ copy | SHA-256 mismatch, nothing placed |
+| Corrupted VC++ copy | Size mismatch rejected; nothing placed |
 | `verify-labkit.ps1` on complete kit | READY for Lab 1A, ABB warnings only |
 | `tests/test_draft.py` | 81 checks pass, including 4 vendor hashes (69 without them) |
-| `install-webstack.ps1` vs source | Byte-identical |
+| `install-webstack.ps1` vs source | Byte-identical (`7bfb1a71...`) |
 | ZIP contents | No `trainer-faults.ps1`, no ABB, no vendor binaries |
 
 Not tested: actual execution on Windows Server 2022 / PowerShell 5.1. The lab VMs are unreachable from this host. The `install-webstack.ps1` script itself is unchanged and already tested per the course notes.
+
+Known pre-existing issue, outside this cut: `fetch-labkit.ps1 -Offline` switches to an empty temp directory, so `setup.ps1 -Offline` reports the required installers as missing. The class paths use the default or high-assurance download, not `-Offline`. Fix it in a later cut.
 
 ## Decisions and remaining actions
 
@@ -171,6 +175,6 @@ Settled:
 
 Remaining actions:
 
-1. **Publication approval:** Syafi approves repo creation, push, tag, and release. None has been done.
+1. **v1.0.1 publication:** Syafi approves a fresh card for push, tag, and release. `v1.0.0` is already published, but its default path fails.
 2. **Handout:** print or distribute the reviewed bootstrap pin (and preferably the ZIP pin) from `docs/BOOTSTRAP-TRUST.md`.
 3. **Windows validation:** one fresh Windows Server 2022 / PowerShell 5.1 smoke test on WIN-nn before class. Keep docs staged until it passes.

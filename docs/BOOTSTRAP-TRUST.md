@@ -15,10 +15,10 @@ reviewed release  ->  setup.ps1 SHA-256  ->  printed handout (offline)
 
 `config/bootstrap.sha256` is the repository's record of the reviewed pin. It is **not** the trust anchor by itself: a compromised repository can change it. The printed handout is the anchor. The repository value exists so tests and the release builder can refuse a stale or accidental build.
 
-Current reviewed draft pin for `v1.0.0`:
+Current reviewed draft pin for `v1.0.1` (local candidate; `v1.0.0` is published but its default path fails):
 
 ```text
-248b12e49d94146c3812c98d49f23adae9ceef7451415ef0dc0cefaa576fac23  setup.ps1
+4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130  setup.ps1
 ```
 
 ## Release update procedure
@@ -59,8 +59,8 @@ SPPP Server Management, Monitoring & Backup
 Lab kit handout (WIN-nn)
 
 Repository : https://github.com/kesatria-awan/sppp-lab-kit
-Release tag: v1.0.0
-setup.ps1 SHA-256 : 248b12e49d94146c3812c98d49f23adae9ceef7451415ef0dc0cefaa576fac23
+Release tag: v1.0.1
+setup.ps1 SHA-256 : 4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130
 Release ZIP SHA-256: <fill after the final build>
 Reviewed by / date: <name> / <date>
 
