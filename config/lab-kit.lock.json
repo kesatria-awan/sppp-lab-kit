@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "kit": "sppp-lab-kit",
+  "generated": "2026-12-08",
+  "notes": [
+    "SHA-256 values were computed on 2026-12-08 from the exact files downloaded from the vendor URLs below.",
+    "Re-run scripts/lock-labkit.ps1 -SourceDir <known-good windows folder> when a version changes, then review the diff.",
+    "Lab 4 (ABB) is intentionally manual: Synology's redistribution terms and a stable public download URL are not confirmed.",
+    "Nothing in this file is secret. It contains no DSM, VM, or participant credentials."
+  ],
+  "files": [
+    {
+      "id": "vc-redist",
+      "filename": "VC_redist.x64.exe",
+      "url": "https://aka.ms/vs/17/release/vc_redist.x64.exe",
+      "finalUrl": "https://download.visualstudio.microsoft.com/download/pr/e9604e21-4b79-4096-a4b3-1b63d4b55b4d/CC0FF0EB1DC3F5188AE6300FAEF32BF5BEEBA4BDD6E8E445A9184072096B713B/VC_redist.x64.exe",
+      "source": "Microsoft",
+      "version": "14.44.35211 (Visual C++ 2015-2022 Redistributable x64)",
+      "sha256": "cc0ff0eb1dc3f5188ae6300faef32bf5beeba4bdd6e8e445a9184072096b713b",
+      "size": 25635768,
+      "requiredFor": ["Lab 1A"],
+      "optional": false,
+      "licence": "Microsoft Visual Studio licence. Redistribution is limited; do not publish this file in the repository. The setup script downloads it from Microsoft at run time.",
+      "authenticodePublisher": "Microsoft Corporation",
+      "authenticodeRequired": true,
+      "maxBytes": 60000000
+    },
+    {
+      "id": "apache-httpd",
+      "filename": "httpd-2.4.66-251206-Win64-VS17.zip",
+      "url": "https://www.apachelounge.com/download/VS17/binaries/httpd-2.4.66-251206-Win64-VS17.zip",
+      "source": "Apache Lounge",
+      "version": "Apache 2.4.66 win64 VS17 (build 2025-12-06)",
+      "sha256": "2cd1f349b6705e43e784e876a233eeb1a859fa6b8abc693a91f87b35a368f7f9",
+      "size": 11527838,
+      "requiredFor": ["Lab 1A"],
+      "optional": false,
+      "licence": "Apache License 2.0 for Apache httpd; the Apache Lounge build also carries its own notices. Keep the ReadMe.txt and licence files from the ZIP.",
+      "maxBytes": 60000000
+    },
+    {
+      "id": "php",
+      "filename": "php-8.3.37-Win32-vs16-x64.zip",
+      "url": "https://windows.php.net/downloads/releases/php-8.3.37-Win32-vs16-x64.zip",
+      "source": "PHP for Windows (windows.php.net)",
+      "version": "PHP 8.3.37 Thread Safe x64 (VS16)",
+      "sha256": "07984bdcfd4391888954c2e73b1cf2c0d403cfa5fd8cb32ad60ddcd854c6b7de",
+      "size": 34336253,
+      "requiredFor": ["Lab 1A"],
+      "optional": false,
+      "licence": "PHP Licence 3.01. Keep the licence file from the ZIP.",
+      "maxBytes": 80000000
+    },
+    {
+      "id": "zabbix-agent2",
+      "filename": "zabbix_agent2-7.0.32-windows-amd64-openssl.msi",
+      "url": "https://cdn.zabbix.com/zabbix/binaries/stable/7.0/7.0.32/zabbix_agent2-7.0.32-windows-amd64-openssl.msi",
+      "source": "Zabbix",
+      "version": "Zabbix agent 2 7.0.32 (Windows amd64, OpenSSL)",
+      "sha256": "b91069f7372f05f704cc31c021561f4e9558ebe2c45d7956a9c841221c357ed6",
+      "size": 18415616,
+      "requiredFor": ["Lab 3B"],
+      "optional": true,
+      "licence": "GNU GPL v2. If you redistribute this MSI, keep the GPL notice and a written offer for the corresponding source, or point to Zabbix's source download.",
+      "authenticodePublisher": "Zabbix",
+      "authenticodeRequired": false,
+      "maxBytes": 60000000
+    },
+    {
+      "id": "abb-agent",
+      "filenamePattern": "Synology Active Backup for Business Agent*.msi",
+      "url": "",
+      "source": "Synology Download Center",
+      "version": "Match the ABB package version installed on LAB-DSM",
+      "sha256": "",
+      "size": 0,
+      "requiredFor": ["Lab 4A"],
+      "optional": true,
+      "manual": true,
+      "notes": "Not fetched by the public script. Synology's redistribution terms and a stable direct URL are unconfirmed. The trainer places the installer in C:\\lab\\installers from the USB kit, a private mirror, or a manual download after accepting Synology's terms. Lab 4 already has a screenshot fallback."
+    },
+    {
+      "id": "abb-recovery-media",
+      "filenamePattern": "Synology Active Backup for Business Recovery Media Creator*.exe",
+      "url": "",
+      "source": "Synology Download Center",
+      "version": "Match the ABB package version installed on LAB-DSM",
+      "sha256": "",
+      "size": 0,
+      "requiredFor": ["Lab 4D (optional)"],
+      "optional": true,
+      "manual": true,
+      "notes": "Same handling as abb-agent: manual placement only, never published in the public repository."
+    }
+  ]
+}

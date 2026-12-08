@@ -1,0 +1,23 @@
+# Build output and local test artefacts
+dist/
+*.zip
+*.zip.sha256
+*.msi
+*.exe
+
+# Never commit vendor binaries to the public repository
+windows/*
+!windows/README.md
+!windows/.gitkeep
+
+# Local hash observations and backups
+config/lab-kit.observed.json
+config/lab-kit.lock.json.bak
+
+# Editor, OS, Python noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log

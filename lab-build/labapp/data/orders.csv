@@ -1,0 +1,201 @@
+id,customer,vessel,container_no,status,created_at
+1,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000001,arrived,2026-11-30 10:00
+2,Demo Shipping Agency,MV Demo Pearl,MSKU0000002,cleared,2026-11-30 11:00
+3,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000003,released,2026-11-30 12:00
+4,Sample Freight Sdn Bhd,MV Example Star,MSKU0000004,booked,2026-11-30 13:00
+5,Demo Shipping Agency,MV Sample Wave,MSKU0000005,arrived,2026-11-30 14:00
+6,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000006,cleared,2026-11-30 15:00
+7,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000007,released,2026-11-30 16:00
+8,Demo Shipping Agency,MV Example Star,MSKU0000008,booked,2026-11-30 17:00
+9,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000009,arrived,2026-11-30 18:00
+10,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000010,cleared,2026-11-30 19:00
+11,Demo Shipping Agency,MV Lab Horizon,MSKU0000011,released,2026-11-30 20:00
+12,Example Logistics Sdn Bhd,MV Example Star,MSKU0000012,booked,2026-11-30 21:00
+13,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000013,arrived,2026-11-30 22:00
+14,Demo Shipping Agency,MV Demo Pearl,MSKU0000014,cleared,2026-11-30 23:00
+15,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000015,released,2026-12-01 00:00
+16,Sample Freight Sdn Bhd,MV Example Star,MSKU0000016,booked,2026-12-01 01:00
+17,Demo Shipping Agency,MV Sample Wave,MSKU0000017,arrived,2026-12-01 02:00
+18,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000018,cleared,2026-12-01 03:00
+19,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000019,released,2026-12-01 04:00
+20,Demo Shipping Agency,MV Example Star,MSKU0000020,booked,2026-12-01 05:00
+21,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000021,arrived,2026-12-01 06:00
+22,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000022,cleared,2026-12-01 07:00
+23,Demo Shipping Agency,MV Lab Horizon,MSKU0000023,released,2026-12-01 08:00
+24,Example Logistics Sdn Bhd,MV Example Star,MSKU0000024,booked,2026-12-01 09:00
+25,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000025,arrived,2026-12-01 10:00
+26,Demo Shipping Agency,MV Demo Pearl,MSKU0000026,cleared,2026-12-01 11:00
+27,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000027,released,2026-12-01 12:00
+28,Sample Freight Sdn Bhd,MV Example Star,MSKU0000028,booked,2026-12-01 13:00
+29,Demo Shipping Agency,MV Sample Wave,MSKU0000029,arrived,2026-12-01 14:00
+30,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000030,cleared,2026-12-01 15:00
+31,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000031,released,2026-12-01 16:00
+32,Demo Shipping Agency,MV Example Star,MSKU0000032,booked,2026-12-01 17:00
+33,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000033,arrived,2026-12-01 18:00
+34,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000034,cleared,2026-12-01 19:00
+35,Demo Shipping Agency,MV Lab Horizon,MSKU0000035,released,2026-12-01 20:00
+36,Example Logistics Sdn Bhd,MV Example Star,MSKU0000036,booked,2026-12-01 21:00
+37,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000037,arrived,2026-12-01 22:00
+38,Demo Shipping Agency,MV Demo Pearl,MSKU0000038,cleared,2026-12-01 23:00
+39,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000039,released,2026-12-02 00:00
+40,Sample Freight Sdn Bhd,MV Example Star,MSKU0000040,booked,2026-12-02 01:00
+41,Demo Shipping Agency,MV Sample Wave,MSKU0000041,arrived,2026-12-02 02:00
+42,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000042,cleared,2026-12-02 03:00
+43,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000043,released,2026-12-02 04:00
+44,Demo Shipping Agency,MV Example Star,MSKU0000044,booked,2026-12-02 05:00
+45,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000045,arrived,2026-12-02 06:00
+46,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000046,cleared,2026-12-02 07:00
+47,Demo Shipping Agency,MV Lab Horizon,MSKU0000047,released,2026-12-02 08:00
+48,Example Logistics Sdn Bhd,MV Example Star,MSKU0000048,booked,2026-12-02 09:00
+49,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000049,arrived,2026-12-02 10:00
+50,Demo Shipping Agency,MV Demo Pearl,MSKU0000050,cleared,2026-12-02 11:00
+51,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000051,released,2026-12-02 12:00
+52,Sample Freight Sdn Bhd,MV Example Star,MSKU0000052,booked,2026-12-02 13:00
+53,Demo Shipping Agency,MV Sample Wave,MSKU0000053,arrived,2026-12-02 14:00
+54,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000054,cleared,2026-12-02 15:00
+55,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000055,released,2026-12-02 16:00
+56,Demo Shipping Agency,MV Example Star,MSKU0000056,booked,2026-12-02 17:00
+57,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000057,arrived,2026-12-02 18:00
+58,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000058,cleared,2026-12-02 19:00
+59,Demo Shipping Agency,MV Lab Horizon,MSKU0000059,released,2026-12-02 20:00
+60,Example Logistics Sdn Bhd,MV Example Star,MSKU0000060,booked,2026-12-02 21:00
+61,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000061,arrived,2026-12-02 22:00
+62,Demo Shipping Agency,MV Demo Pearl,MSKU0000062,cleared,2026-12-02 23:00
+63,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000063,released,2026-12-03 00:00
+64,Sample Freight Sdn Bhd,MV Example Star,MSKU0000064,booked,2026-12-03 01:00
+65,Demo Shipping Agency,MV Sample Wave,MSKU0000065,arrived,2026-12-03 02:00
+66,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000066,cleared,2026-12-03 03:00
+67,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000067,released,2026-12-03 04:00
+68,Demo Shipping Agency,MV Example Star,MSKU0000068,booked,2026-12-03 05:00
+69,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000069,arrived,2026-12-03 06:00
+70,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000070,cleared,2026-12-03 07:00
+71,Demo Shipping Agency,MV Lab Horizon,MSKU0000071,released,2026-12-03 08:00
+72,Example Logistics Sdn Bhd,MV Example Star,MSKU0000072,booked,2026-12-03 09:00
+73,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000073,arrived,2026-12-03 10:00
+74,Demo Shipping Agency,MV Demo Pearl,MSKU0000074,cleared,2026-12-03 11:00
+75,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000075,released,2026-12-03 12:00
+76,Sample Freight Sdn Bhd,MV Example Star,MSKU0000076,booked,2026-12-03 13:00
+77,Demo Shipping Agency,MV Sample Wave,MSKU0000077,arrived,2026-12-03 14:00
+78,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000078,cleared,2026-12-03 15:00
+79,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000079,released,2026-12-03 16:00
+80,Demo Shipping Agency,MV Example Star,MSKU0000080,booked,2026-12-03 17:00
+81,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000081,arrived,2026-12-03 18:00
+82,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000082,cleared,2026-12-03 19:00
+83,Demo Shipping Agency,MV Lab Horizon,MSKU0000083,released,2026-12-03 20:00
+84,Example Logistics Sdn Bhd,MV Example Star,MSKU0000084,booked,2026-12-03 21:00
+85,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000085,arrived,2026-12-03 22:00
+86,Demo Shipping Agency,MV Demo Pearl,MSKU0000086,cleared,2026-12-03 23:00
+87,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000087,released,2026-12-04 00:00
+88,Sample Freight Sdn Bhd,MV Example Star,MSKU0000088,booked,2026-12-04 01:00
+89,Demo Shipping Agency,MV Sample Wave,MSKU0000089,arrived,2026-12-04 02:00
+90,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000090,cleared,2026-12-04 03:00
+91,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000091,released,2026-12-04 04:00
+92,Demo Shipping Agency,MV Example Star,MSKU0000092,booked,2026-12-04 05:00
+93,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000093,arrived,2026-12-04 06:00
+94,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000094,cleared,2026-12-04 07:00
+95,Demo Shipping Agency,MV Lab Horizon,MSKU0000095,released,2026-12-04 08:00
+96,Example Logistics Sdn Bhd,MV Example Star,MSKU0000096,booked,2026-12-04 09:00
+97,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000097,arrived,2026-12-04 10:00
+98,Demo Shipping Agency,MV Demo Pearl,MSKU0000098,cleared,2026-12-04 11:00
+99,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000099,released,2026-12-04 12:00
+100,Sample Freight Sdn Bhd,MV Example Star,MSKU0000100,booked,2026-12-04 13:00
+101,Demo Shipping Agency,MV Sample Wave,MSKU0000101,arrived,2026-12-04 14:00
+102,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000102,cleared,2026-12-04 15:00
+103,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000103,released,2026-12-04 16:00
+104,Demo Shipping Agency,MV Example Star,MSKU0000104,booked,2026-12-04 17:00
+105,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000105,arrived,2026-12-04 18:00
+106,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000106,cleared,2026-12-04 19:00
+107,Demo Shipping Agency,MV Lab Horizon,MSKU0000107,released,2026-12-04 20:00
+108,Example Logistics Sdn Bhd,MV Example Star,MSKU0000108,booked,2026-12-04 21:00
+109,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000109,arrived,2026-12-04 22:00
+110,Demo Shipping Agency,MV Demo Pearl,MSKU0000110,cleared,2026-12-04 23:00
+111,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000111,released,2026-12-05 00:00
+112,Sample Freight Sdn Bhd,MV Example Star,MSKU0000112,booked,2026-12-05 01:00
+113,Demo Shipping Agency,MV Sample Wave,MSKU0000113,arrived,2026-12-05 02:00
+114,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000114,cleared,2026-12-05 03:00
+115,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000115,released,2026-12-05 04:00
+116,Demo Shipping Agency,MV Example Star,MSKU0000116,booked,2026-12-05 05:00
+117,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000117,arrived,2026-12-05 06:00
+118,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000118,cleared,2026-12-05 07:00
+119,Demo Shipping Agency,MV Lab Horizon,MSKU0000119,released,2026-12-05 08:00
+120,Example Logistics Sdn Bhd,MV Example Star,MSKU0000120,booked,2026-12-05 09:00
+121,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000121,arrived,2026-12-05 10:00
+122,Demo Shipping Agency,MV Demo Pearl,MSKU0000122,cleared,2026-12-05 11:00
+123,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000123,released,2026-12-05 12:00
+124,Sample Freight Sdn Bhd,MV Example Star,MSKU0000124,booked,2026-12-05 13:00
+125,Demo Shipping Agency,MV Sample Wave,MSKU0000125,arrived,2026-12-05 14:00
+126,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000126,cleared,2026-12-05 15:00
+127,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000127,released,2026-12-05 16:00
+128,Demo Shipping Agency,MV Example Star,MSKU0000128,booked,2026-12-05 17:00
+129,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000129,arrived,2026-12-05 18:00
+130,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000130,cleared,2026-12-05 19:00
+131,Demo Shipping Agency,MV Lab Horizon,MSKU0000131,released,2026-12-05 20:00
+132,Example Logistics Sdn Bhd,MV Example Star,MSKU0000132,booked,2026-12-05 21:00
+133,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000133,arrived,2026-12-05 22:00
+134,Demo Shipping Agency,MV Demo Pearl,MSKU0000134,cleared,2026-12-05 23:00
+135,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000135,released,2026-12-06 00:00
+136,Sample Freight Sdn Bhd,MV Example Star,MSKU0000136,booked,2026-12-06 01:00
+137,Demo Shipping Agency,MV Sample Wave,MSKU0000137,arrived,2026-12-06 02:00
+138,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000138,cleared,2026-12-06 03:00
+139,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000139,released,2026-12-06 04:00
+140,Demo Shipping Agency,MV Example Star,MSKU0000140,booked,2026-12-06 05:00
+141,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000141,arrived,2026-12-06 06:00
+142,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000142,cleared,2026-12-06 07:00
+143,Demo Shipping Agency,MV Lab Horizon,MSKU0000143,released,2026-12-06 08:00
+144,Example Logistics Sdn Bhd,MV Example Star,MSKU0000144,booked,2026-12-06 09:00
+145,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000145,arrived,2026-12-06 10:00
+146,Demo Shipping Agency,MV Demo Pearl,MSKU0000146,cleared,2026-12-06 11:00
+147,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000147,released,2026-12-06 12:00
+148,Sample Freight Sdn Bhd,MV Example Star,MSKU0000148,booked,2026-12-06 13:00
+149,Demo Shipping Agency,MV Sample Wave,MSKU0000149,arrived,2026-12-06 14:00
+150,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000150,cleared,2026-12-06 15:00
+151,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000151,released,2026-12-06 16:00
+152,Demo Shipping Agency,MV Example Star,MSKU0000152,booked,2026-12-06 17:00
+153,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000153,arrived,2026-12-06 18:00
+154,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000154,cleared,2026-12-06 19:00
+155,Demo Shipping Agency,MV Lab Horizon,MSKU0000155,released,2026-12-06 20:00
+156,Example Logistics Sdn Bhd,MV Example Star,MSKU0000156,booked,2026-12-06 21:00
+157,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000157,arrived,2026-12-06 22:00
+158,Demo Shipping Agency,MV Demo Pearl,MSKU0000158,cleared,2026-12-06 23:00
+159,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000159,released,2026-12-07 00:00
+160,Sample Freight Sdn Bhd,MV Example Star,MSKU0000160,booked,2026-12-07 01:00
+161,Demo Shipping Agency,MV Sample Wave,MSKU0000161,arrived,2026-12-07 02:00
+162,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000162,cleared,2026-12-07 03:00
+163,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000163,released,2026-12-07 04:00
+164,Demo Shipping Agency,MV Example Star,MSKU0000164,booked,2026-12-07 05:00
+165,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000165,arrived,2026-12-07 06:00
+166,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000166,cleared,2026-12-07 07:00
+167,Demo Shipping Agency,MV Lab Horizon,MSKU0000167,released,2026-12-07 08:00
+168,Example Logistics Sdn Bhd,MV Example Star,MSKU0000168,booked,2026-12-07 09:00
+169,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000169,arrived,2026-12-07 10:00
+170,Demo Shipping Agency,MV Demo Pearl,MSKU0000170,cleared,2026-12-07 11:00
+171,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000171,released,2026-12-07 12:00
+172,Sample Freight Sdn Bhd,MV Example Star,MSKU0000172,booked,2026-12-07 13:00
+173,Demo Shipping Agency,MV Sample Wave,MSKU0000173,arrived,2026-12-07 14:00
+174,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000174,cleared,2026-12-07 15:00
+175,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000175,released,2026-12-07 16:00
+176,Demo Shipping Agency,MV Example Star,MSKU0000176,booked,2026-12-07 17:00
+177,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000177,arrived,2026-12-07 18:00
+178,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000178,cleared,2026-12-07 19:00
+179,Demo Shipping Agency,MV Lab Horizon,MSKU0000179,released,2026-12-07 20:00
+180,Example Logistics Sdn Bhd,MV Example Star,MSKU0000180,booked,2026-12-07 21:00
+181,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000181,arrived,2026-12-07 22:00
+182,Demo Shipping Agency,MV Demo Pearl,MSKU0000182,cleared,2026-12-07 23:00
+183,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000183,released,2026-12-08 00:00
+184,Sample Freight Sdn Bhd,MV Example Star,MSKU0000184,booked,2026-12-08 01:00
+185,Demo Shipping Agency,MV Sample Wave,MSKU0000185,arrived,2026-12-08 02:00
+186,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000186,cleared,2026-12-08 03:00
+187,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000187,released,2026-12-08 04:00
+188,Demo Shipping Agency,MV Example Star,MSKU0000188,booked,2026-12-08 05:00
+189,Example Logistics Sdn Bhd,MV Sample Wave,MSKU0000189,arrived,2026-12-08 06:00
+190,Sample Freight Sdn Bhd,MV Demo Pearl,MSKU0000190,cleared,2026-12-08 07:00
+191,Demo Shipping Agency,MV Lab Horizon,MSKU0000191,released,2026-12-08 08:00
+192,Example Logistics Sdn Bhd,MV Example Star,MSKU0000192,booked,2026-12-08 09:00
+193,Sample Freight Sdn Bhd,MV Sample Wave,MSKU0000193,arrived,2026-12-08 10:00
+194,Demo Shipping Agency,MV Demo Pearl,MSKU0000194,cleared,2026-12-08 11:00
+195,Example Logistics Sdn Bhd,MV Lab Horizon,MSKU0000195,released,2026-12-08 12:00
+196,Sample Freight Sdn Bhd,MV Example Star,MSKU0000196,booked,2026-12-08 13:00
+197,Demo Shipping Agency,MV Sample Wave,MSKU0000197,arrived,2026-12-08 14:00
+198,Example Logistics Sdn Bhd,MV Demo Pearl,MSKU0000198,cleared,2026-12-08 15:00
+199,Sample Freight Sdn Bhd,MV Lab Horizon,MSKU0000199,released,2026-12-08 16:00
+200,Demo Shipping Agency,MV Example Star,MSKU0000200,booked,2026-12-08 17:00

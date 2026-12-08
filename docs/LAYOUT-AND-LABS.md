@@ -1,0 +1,83 @@
+# Layout and lab mapping
+
+## Address policy
+
+No lab VM, DSM, gateway, or subnet address is stored in this repository. The kit is address-agnostic.
+
+Network changes are owned by Infra Ops / Network Engineer. If the VM subnet, gateway, or DSM address changes, only the trainer's run-sheet and the live lab details change; this kit and its scripts do not.
+
+Use the confirmed mapping when it is published. Do not hardcode an address in the kit.
+
+## What the old command did
+
+```powershell
+net use \\<DSM>\lab-installers /user:<account>
+robocopy \\<DSM>\lab-installers\windows   C:\lab\installers /E
+robocopy \\<DSM>\lab-installers\lab-build C:\lab\build /E
+net use \\<DSM>\lab-installers /delete
+Get-ChildItem C:\lab -Recurse -File | Unblock-File
+```
+
+## What the new command does
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+It produces the same two destinations:
+
+| Old source | New source | Destination |
+|---|---|---|
+| `lab-installers\windows` | Vendor HTTPS files, size + SHA-256 checked | `C:\lab\installers` |
+| `lab-installers\lab-build` | GitHub release ZIP, SHA-256 checked | `C:\lab\build` |
+
+The old SMB command remains a valid **offline fallback**. `fetch-labkit.ps1 -SourceDir <folder>` verifies a USB copy with the same hashes.
+
+## Lab-by-lab mapping
+
+| Lab | What it needs | Exact path | Provided by | Still needs DSM? |
+|---|---|---|---|---|
+| **1A** | VC++ runtime | `C:\lab\installers\VC_redist.x64.exe` | `fetch-labkit.ps1` | No |
+| **1A** | Apache 2.4 x64 | `C:\lab\installers\httpd-2.4*.zip` | `fetch-labkit.ps1` | No |
+| **1A** | PHP 8.3 Thread Safe x64 | `C:\lab\installers\php-8.3*.zip` | `fetch-labkit.ps1` | No |
+| **1A** | Install script + lab app | `C:\lab\build\install-webstack.ps1`, `C:\lab\build\labapp\` | GitHub release | No |
+| **3B** | Zabbix agent 2 MSI | `C:\lab\installers\zabbix_agent2-7.0.32-windows-amd64-openssl.msi` | `fetch-labkit.ps1` | No |
+| **4A / 4D** | ABB agent + Recovery Media Creator | `C:\lab\installers\Synology ...` | Manual / private mirror | **Yes** (ABB package, task, portal, TCP 5510) |
+| **5B** | Second copy of the app zip | `\\<DSM>\backup-p<nn>\files` | DSM share, resolved at run time | **Yes** |
+| **6** | Restore source fallback | `\\<DSM>\backup-p01\files` | DSM share, resolved at run time | **Yes** |
+
+## Why ABB is not in the public kit
+
+Synology's Active Backup for Business agent is proprietary. A stable public download URL and the redistribution terms were not confirmed. Putting it in a public repository could breach Synology's licence.
+
+Handling:
+
+1. Keep ABB out of the public release by default (`build-release.ps1` does this).
+2. The trainer places the matching agent and Recovery Media Creator in `C:\lab\installers` from the USB kit or a private mirror.
+3. Lab 4 still has its documented screenshot fallback if ABB does not work on the virtual DSM.
+
+## What does not change
+
+- `install-webstack.ps1` is byte-for-byte the tested Lab 1A script. It still expects `C:\lab\installers` and `C:\lab\build`.
+- The lab app still reads `labapp\data\orders.csv` and has no database.
+- The participant does not type a DSM password for Lab 1A any more. The trainer places ABB files separately for Lab 4.
+- The DSM remains the backup target and ABB host for Labs 4-6.
+
+## Version pins
+
+Pins live in `config/lab-kit.lock.json`. Current pins were computed on 8 Dec 2026 from the vendor files:
+
+| File | Version | Size |
+|---|---|---|
+| `VC_redist.x64.exe` | 14.44.35211 | 25,635,768 |
+| `httpd-2.4.66-251206-Win64-VS17.zip` | Apache 2.4.66 VS17 | 11,527,838 |
+| `php-8.3.37-Win32-vs16-x64.zip` | PHP 8.3.37 TS x64 | 34,336,253 |
+| `zabbix_agent2-7.0.32-windows-amd64-openssl.msi` | Zabbix 7.0.32 | 18,415,616 |
+
+If the trainer's tested USB kit has different versions, run:
+
+```powershell
+.\scripts\lock-labkit.ps1 -SourceDir D:\usb\windows
+```
+
+Review `config/lab-kit.lock.new.json`, then replace the lock with `-Write`. Do not mix versions between the USB kit and the network kit.
