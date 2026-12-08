@@ -158,11 +158,19 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 
 Not tested: actual execution on Windows Server 2022 / PowerShell 5.1. The lab VMs are unreachable from this host. The `install-webstack.ps1` script itself is unchanged and already tested per the course notes.
 
-## Open decisions before approval
+## Decisions and remaining actions
 
-1. **Visibility and name:** `kesatria-awan/sppp-lab-kit`, public. Confirm.
-2. **Binary policy:** vendor-download only (recommended) or a private binary mirror. Do not put ABB in a public repo.
-3. **ABB handling:** manual USB placement (recommended) or a private repo/release. This decides whether Lab 4 is fully self-contained.
-4. **Version pins:** use the 8 Dec pins above, or re-pin from the trainer's tested USB kit. Do not mix.
-5. **Lab guide update:** replace the `net use` + `robocopy` block with `setup.ps1` in the v5.1 guide? That changes the participant document and needs a version bump.
-6. **Repo creation:** no repo, push, tag, release, or visibility change has been made. Approval covers those next steps.
+Settled:
+
+1. **Repository and visibility:** public under the Kesatria Awan org, `kesatria-awan/sppp-lab-kit`.
+2. **Distribution:** vendor-download only; no third-party binaries in the public repo.
+3. **ABB:** manual and DSM-dependent; never published in the public repo. Lab 4 keeps its screenshot fallback.
+4. **Lab 1A:** the pinned GitHub command replaces the `net use` + `robocopy` SMB fetch; the participant guide uses it when republished.
+5. **Licence:** own content MIT; third-party files keep their own licences.
+6. **Version pins:** the 8 Dec 2026 pins in `config/lab-kit.lock.json`; do not mix with a different USB kit.
+
+Remaining actions:
+
+1. **Publication approval:** Syafi approves repo creation, push, tag, and release. None has been done.
+2. **Handout:** print or distribute the reviewed bootstrap pin (and preferably the ZIP pin) from `docs/BOOTSTRAP-TRUST.md`.
+3. **Windows validation:** one fresh Windows Server 2022 / PowerShell 5.1 smoke test on WIN-nn before class. Keep docs staged until it passes.

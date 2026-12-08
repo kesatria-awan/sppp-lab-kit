@@ -112,7 +112,7 @@ See [`docs/LAYOUT-AND-LABS.md`](docs/LAYOUT-AND-LABS.md) for the full mapping.
 
 ## Repository status
 
-This is a **local review draft**. Nothing has been pushed, published, or made public. The intended repository name is `kesatria-awan/sppp-lab-kit`, visibility **public**, but that decision stays with Syafi after review.
+This is a **local review draft**. The repository and visibility are decided: public under `kesatria-awan/sppp-lab-kit`. Publication is still pending Syafi's approval, and nothing has been pushed, tagged, or released. The release URLs below return 404 until that happens.
 
 Planned release URL (not live): `https://github.com/kesatria-awan/sppp-lab-kit/releases/tag/v1.0.0`
 

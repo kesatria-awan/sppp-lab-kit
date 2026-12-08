@@ -33,7 +33,7 @@ It produces the same two destinations:
 
 The old SMB command remains a valid **offline fallback**. `fetch-labkit.ps1 -SourceDir <folder>` verifies a USB copy with the same hashes.
 
-## Proposed lab-guide replacement (for approval, not applied)
+## Lab 1A replacement (decided; pending release)
 
 Current v5.1 step in Lab 1A:
 
@@ -45,7 +45,7 @@ net use \\<DSM>\lab-installers /delete
 Get-ChildItem C:\lab -Recurse -File | Unblock-File
 ```
 
-Proposed replacement, if the GitHub release is approved (the exact student block lives in [`STUDENT-QUICKSTART.md`](STUDENT-QUICKSTART.md)):
+Decided replacement, once the release is published (the exact student block lives in [`STUDENT-QUICKSTART.md`](STUDENT-QUICKSTART.md)):
 
 ```powershell
 $ErrorActionPreference = 'Stop'
