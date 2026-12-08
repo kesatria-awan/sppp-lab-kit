@@ -112,6 +112,50 @@ for target in re.findall(r"\]\(([^)]+)\)", readme):
         continue
     check((ROOT / target).exists(), f"README link resolves: {target}")
 
+# Student quick start is pinned to the setup default and checks the hash.
+setup_text = (ROOT / "setup.ps1").read_text(encoding="utf-8")
+repo_match = re.search(r"\$Repo\s*=\s*'([^']+)'", setup_text)
+ref_match = re.search(r"\$Ref\s*=\s*'([^']+)'", setup_text)
+check(repo_match is not None, "setup.ps1 declares a default Repo")
+check(ref_match is not None, "setup.ps1 declares a default Ref")
+quick = (ROOT / "docs" / "STUDENT-QUICKSTART.md").read_text(encoding="utf-8")
+check(repo_match is not None and repo_match.group(1) in quick,
+      "quick start names the setup default repo")
+if ref_match is not None:
+    check(re.search(rf"\$Tag\s*=\s*'{re.escape(ref_match.group(1))}'", quick) is not None,
+          "quick start pins the setup default tag")
+else:
+    check(False, "quick start pins the setup default tag")
+check("releases/download/$Tag" in quick, "quick start builds the release URL from $Tag")
+check("Get-FileHash" in quick and "SHA256" in quick, "quick start verifies SHA-256")
+check("-Ref $Tag" in quick, "quick start passes the pinned tag to setup")
+check("Invoke-Expression" not in quick and "iex " not in quick.lower(),
+      "quick start does not execute downloaded text")
+check("ABB" in quick and "Manual" in quick, "quick start documents manual ABB")
+check("-ZipPath" in quick and "-Sha256" in quick,
+      "quick start documents the high-assurance ZIP pin")
+check("handout" in quick.lower(), "quick start names the offline handout")
+
+# The reviewed bootstrap pin must match the script and every printed copy.
+pin_path = ROOT / "config" / "bootstrap.sha256"
+check(pin_path.is_file(), "config/bootstrap.sha256 exists")
+bootstrap_pin = pin_path.read_text(encoding="utf-8").split()[0].lower() if pin_path.is_file() else ""
+check(re.fullmatch(r"[0-9a-f]{64}", bootstrap_pin) is not None,
+      "bootstrap pin is 64 hex chars")
+check(bootstrap_pin == sha256(ROOT / "setup.ps1"),
+      "bootstrap pin matches setup.ps1")
+check(f"$SetupSha256 = '{bootstrap_pin}'" in quick,
+      "quick start uses the reviewed bootstrap pin")
+check(f"$SetupSha256 = '{bootstrap_pin}'" in readme,
+      "README uses the reviewed bootstrap pin")
+layout = (ROOT / "docs" / "LAYOUT-AND-LABS.md").read_text(encoding="utf-8")
+check(f"$SetupSha256 = '{bootstrap_pin}'" in layout,
+      "layout doc uses the reviewed bootstrap pin")
+check("BOOTSTRAP-TRUST.md" in readme, "README links the bootstrap trust procedure")
+check(repo_match is not None and repo_match.group(1) in readme,
+      "README names the intended repo")
+check("STUDENT-QUICKSTART.md" in readme, "README links the student quick start")
+
 # Optional: verify the downloaded vendor files against the lock.
 kit_dir = os.environ.get("KIT_DIR")
 if kit_dir:

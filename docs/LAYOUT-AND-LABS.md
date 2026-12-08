@@ -45,16 +45,21 @@ net use \\<DSM>\lab-installers /delete
 Get-ChildItem C:\lab -Recurse -File | Unblock-File
 ```
 
-Proposed replacement, if the GitHub release is approved:
+Proposed replacement, if the GitHub release is approved (the exact student block lives in [`STUDENT-QUICKSTART.md`](STUDENT-QUICKSTART.md)):
 
 ```powershell
-# Download the bootstrap and its published hash, verify, then install.
-Invoke-WebRequest 'https://github.com/kesatria-awan/sppp-lab-kit/releases/download/v1.0.0/setup.ps1' -OutFile C:\lab-setup.ps1 -UseBasicParsing
-Invoke-WebRequest 'https://github.com/kesatria-awan/sppp-lab-kit/releases/download/v1.0.0/setup.ps1.sha256' -OutFile C:\lab-setup.ps1.sha256 -UseBasicParsing
-$want = (Get-Content C:\lab-setup.ps1.sha256).Split()[0].ToUpper()
-$got  = (Get-FileHash C:\lab-setup.ps1 -Algorithm SHA256).Hash
-if ($want -ne $got) { throw "setup.ps1 hash mismatch" }
-powershell -ExecutionPolicy Bypass -File C:\lab-setup.ps1
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$Tag         = 'v1.0.0'
+$SetupSha256 = '248b12e49d94146c3812c98d49f23adae9ceef7451415ef0dc0cefaa576fac23'
+$Base        = "https://github.com/kesatria-awan/sppp-lab-kit/releases/download/$Tag"
+$Tmp         = Join-Path $env:TEMP "sppp-labkit-$Tag"
+New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
+Remove-Item "$Tmp\setup.ps1" -Force -ErrorAction SilentlyContinue
+Invoke-WebRequest "$Base/setup.ps1" -OutFile "$Tmp\setup.ps1" -UseBasicParsing
+$Got = (Get-FileHash "$Tmp\setup.ps1" -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($Got -ne $SetupSha256.ToLowerInvariant()) { throw 'setup.ps1 does not match the reviewed handout hash. Do not continue.' }
+powershell -ExecutionPolicy Bypass -File "$Tmp\setup.ps1" -Ref $Tag
 ```
 
 The trainer can pre-stage `setup.ps1` on the VM and hand out only the last line if the room has no GitHub access. The USB fallback is unchanged.

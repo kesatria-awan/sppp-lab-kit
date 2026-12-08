@@ -16,6 +16,9 @@
   that for a private/internal mirror after a licence review. ABB files are
   excluded unless -IncludeABB and -AcknowledgeAbbLicence are both present.
 
+  The build refuses to run when config\bootstrap.sha256 does not match the
+  current setup.ps1, so a release cannot ship with a stale student handout pin.
+
 .PARAMETER Version
   Release tag written into the file name. Default v1.0.0.
 
@@ -72,6 +75,21 @@ $repoRoot = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path -LiteralPath (Join-Part $repoRoot @('lab-build', 'install-webstack.ps1')))) {
   throw "Run this from the repository layout: lab-build\install-webstack.ps1 not found under $repoRoot"
 }
+
+# The reviewed bootstrap pin must match the script being shipped. A stale pin
+# would make the printed handout authenticate a different setup.ps1.
+$pinPath = Join-Part $repoRoot @('config', 'bootstrap.sha256')
+if (-not (Test-Path -LiteralPath $pinPath)) { throw "Bootstrap pin not found: $pinPath" }
+$pinParts = @((Get-Content -LiteralPath $pinPath -Raw) -split '\s+' | Where-Object { $_ })
+if ($pinParts.Count -eq 0 -or $pinParts[0] -notmatch '^[0-9a-fA-F]{64}$') {
+  throw "Bootstrap pin is not a SHA-256: $pinPath"
+}
+$bootstrapPin = $pinParts[0].ToLowerInvariant()
+$actualSetupHash = (Get-FileHash -LiteralPath (Join-Part $repoRoot @('setup.ps1')) -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($bootstrapPin -ne $actualSetupHash) {
+  throw "Bootstrap pin does not match setup.ps1. Review the change, then update config\bootstrap.sha256 and the student handout. Pin $bootstrapPin, actual $actualSetupHash."
+}
+Write-Info "Bootstrap pin verified for setup.ps1"
 
 if ($IncludeABB -and -not $AcknowledgeAbbLicence) {
   throw 'ABB redistribution is not confirmed. Re-run with -AcknowledgeAbbLicence only after a licence review, or leave ABB out and place it manually.'

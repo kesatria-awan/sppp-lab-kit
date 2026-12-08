@@ -39,6 +39,7 @@ sppp-lab-kit/
   setup.ps1                  # one-command bootstrap
   config/
     lab-kit.lock.json        # vendor URLs, versions, sizes, SHA-256
+    bootstrap.sha256         # reviewed setup.ps1 pin; build refuses a mismatch
   scripts/
     fetch-labkit.ps1         # download/copy + verify installers
     lock-labkit.ps1          # re-pin from the tested USB kit
@@ -47,13 +48,21 @@ sppp-lab-kit/
   lab-build/                 # unchanged Lab 1A payload
   windows/                   # empty in Git; README explains why
   docs/
+    STUDENT-QUICKSTART.md    # pinned student command
+    BOOTSTRAP-TRUST.md       # trust anchor + release update procedure
   tests/test_draft.py        # offline checks
 ```
 
 ## How the new flow works
 
 ```text
-GitHub release ZIP + .sha256
+offline handout: reviewed setup.ps1 SHA-256
+        |
+        v
+download setup.ps1 -- compare to handout pin -- run only if equal
+        |
+        v
+GitHub release ZIP + .sha256 (or handout-pinned ZIP with -ZipPath)
         |
         v
 setup.ps1 -- verify ZIP hash -- safe extract -- copy lab-build
@@ -72,7 +81,7 @@ install-webstack.ps1 (unchanged) -- OK: web stack and labapp ready
 
 | Item | Size | Public-repo verdict |
 |---|---|---|
-| Our scripts, docs, lab app | ~98 KB uncompressed, ~39 KB ZIP | Safe. MIT. |
+| Our scripts, docs, lab app | ~110 KB uncompressed, ~45 KB ZIP | Safe. MIT. |
 | VC++ redist | 25.6 MB | Do not mirror. Microsoft redistribution terms. |
 | Apache Lounge ZIP | 11.5 MB | Do not mirror without checking notices. Apache 2.0 plus bundled components. |
 | PHP ZIP | 34.3 MB | Do not mirror without keeping the PHP licence. |
@@ -85,6 +94,9 @@ A full binary mirror would be about 90 MB plus ABB, and would freeze old version
 
 Controls in the draft:
 
+- bootstrap `setup.ps1` is compared to a reviewed SHA-256 from the offline handout, not the same-release sidecar;
+- the release builder refuses to ship when `config/bootstrap.sha256` does not match `setup.ps1`;
+- the high-assurance path can pin the release ZIP hash too, via `-ZipPath` and `-Sha256`;
 - release ZIP hash checked before extraction;
 - ZIP path traversal blocked;
 - per-file size + SHA-256;
@@ -95,7 +107,7 @@ Controls in the draft:
 - `trainer-faults.ps1` excluded and checked;
 - no DSM/VM address, password, token, or participant data.
 
-Not covered: a compromised GitHub account or tag, a compromised vendor host, or a local admin who bypasses a hash. Recommended: org 2FA, protected `main`, protected release tags, review for lock-file changes.
+Not covered: a compromised reviewer who prints a malicious handout, a compromised GitHub account or tag when the student ignores the handout, a compromised vendor host, or a local admin who bypasses a hash. Recommended: org 2FA, protected `main`, protected release tags, review for lock-file changes, and a handout produced outside GitHub.
 
 ## DSM and ABB dependencies
 
@@ -129,8 +141,10 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 
 | Check | Result |
 |---|---|
-| PowerShell parser on 6 scripts (pwsh 7.7) | 0 errors |
-| `build-release.ps1` on Linux | Built `dist/sppp-lab-kit-v1.0.0.zip` (39 KB) + `.sha256` |
+| PowerShell parser on 7 scripts (pwsh 7.7) | 0 errors |
+| `build-release.ps1` on Linux | Built `dist/sppp-lab-kit-v1.0.0.zip` (45 KB) + `.sha256`; bootstrap pin gate passed |
+| Bootstrap pin gate, wrong pin | Build refused with a mismatch error |
+| Bootstrap pin, wrong value | Wrapper rejected `dist/setup.ps1` before running it |
 | Bundled release (`-IncludeWindows`) | Built 83.5 MB ZIP; included only the four pinned files; ABB excluded |
 | `setup.ps1` local ZIP + correct hash | Extracted, copied, preflight ran |
 | `setup.ps1` full vendor-download path | Downloaded all four vendor files over HTTPS, verified, READY for Lab 1A |
@@ -138,9 +152,9 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 | `fetch-labkit.ps1 -SourceDir` with real vendor files | 4/4 hashes + sizes verified |
 | Corrupted VC++ copy | SHA-256 mismatch, nothing placed |
 | `verify-labkit.ps1` on complete kit | READY for Lab 1A, ABB warnings only |
-| `tests/test_draft.py` | 56 checks pass, including 4 vendor hashes |
+| `tests/test_draft.py` | 81 checks pass, including 4 vendor hashes (69 without them) |
 | `install-webstack.ps1` vs source | Byte-identical |
-| ZIP contents | 24 files, no `trainer-faults.ps1` |
+| ZIP contents | No `trainer-faults.ps1`, no ABB, no vendor binaries |
 
 Not tested: actual execution on Windows Server 2022 / PowerShell 5.1. The lab VMs are unreachable from this host. The `install-webstack.ps1` script itself is unchanged and already tested per the course notes.
 

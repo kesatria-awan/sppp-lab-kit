@@ -21,19 +21,31 @@ No lab VM address, DSM address, password, or participant credential is stored he
 
 ## Quick start (on WIN-&lt;nn&gt;, PowerShell as Administrator)
 
+The planned release is tag `v1.0.0` in `kesatria-awan/sppp-lab-kit`. It is **not published yet**, so these URLs return 404 until approval.
+
+The SHA-256 below is the reviewed bootstrap pin. Compare against the value printed in the offline course handout, not against the sidecar on the release page: a replaced release can replace its own sidecar.
+
 ```powershell
-# 1. Download the bootstrap script and its published hash
-Invoke-WebRequest 'https://github.com/kesatria-awan/sppp-lab-kit/releases/download/v1.0.0/setup.ps1' -OutFile setup.ps1 -UseBasicParsing
-Invoke-WebRequest 'https://github.com/kesatria-awan/sppp-lab-kit/releases/download/v1.0.0/setup.ps1.sha256' -OutFile setup.ps1.sha256 -UseBasicParsing
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+$Tag         = 'v1.0.0'
+$SetupSha256 = '248b12e49d94146c3812c98d49f23adae9ceef7451415ef0dc0cefaa576fac23'
+$Base        = "https://github.com/kesatria-awan/sppp-lab-kit/releases/download/$Tag"
+$Tmp         = Join-Path $env:TEMP "sppp-labkit-$Tag"
+New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
+Remove-Item "$Tmp\setup.ps1" -Force -ErrorAction SilentlyContinue
 
-# 2. Verify the bootstrap before running it
-$want = (Get-Content .\setup.ps1.sha256).Split()[0].ToUpper()
-$got  = (Get-FileHash .\setup.ps1 -Algorithm SHA256).Hash
-if ($want -ne $got) { throw "setup.ps1 hash mismatch: want $want, got $got" }
+Invoke-WebRequest "$Base/setup.ps1" -OutFile "$Tmp\setup.ps1" -UseBasicParsing
 
-# 3. Install the kit and verify it
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
+$Got = (Get-FileHash "$Tmp\setup.ps1" -Algorithm SHA256).Hash.ToLowerInvariant()
+if ($Got -ne $SetupSha256.ToLowerInvariant()) {
+  throw 'setup.ps1 does not match the reviewed hash in your handout. Do not continue.'
+}
+
+powershell -ExecutionPolicy Bypass -File "$Tmp\setup.ps1" -Ref $Tag
 ```
+
+Full student walkthrough, the high-assurance ZIP pin, expected output, and vendor split: [`docs/STUDENT-QUICKSTART.md`](docs/STUDENT-QUICKSTART.md). Release update rules: [`docs/BOOTSTRAP-TRUST.md`](docs/BOOTSTRAP-TRUST.md).
 
 Then run the existing Lab 1A script:
 
@@ -101,6 +113,8 @@ See [`docs/LAYOUT-AND-LABS.md`](docs/LAYOUT-AND-LABS.md) for the full mapping.
 ## Repository status
 
 This is a **local review draft**. Nothing has been pushed, published, or made public. The intended repository name is `kesatria-awan/sppp-lab-kit`, visibility **public**, but that decision stays with Syafi after review.
+
+Planned release URL (not live): `https://github.com/kesatria-awan/sppp-lab-kit/releases/tag/v1.0.0`
 
 ## Licence
 
