@@ -151,6 +151,8 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 | `setup.ps1` local ZIP + correct hash | Candidate ZIP verified; extracted, copied, preflight ran |
 | `setup.ps1` full vendor-download path | Downloaded all four vendor files over HTTPS, verified, READY for Lab 1A |
 | `setup.ps1` wrong hash | Stopped before install; no `C:\lab` created |
+| `setup.ps1 -Offline` with pre-placed installers | 4/4 verified, READY for Lab 1A; no vendor download |
+| `setup.ps1 -Offline` with missing installers | Fails with the required files listed as missing |
 | `fetch-labkit.ps1 -SourceDir` with real vendor files | 4/4 hashes + sizes verified |
 | Corrupted VC++ copy | Size mismatch rejected; nothing placed |
 | `verify-labkit.ps1` on complete kit | READY for Lab 1A, ABB warnings only |
@@ -159,8 +161,6 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 | ZIP contents | No `trainer-faults.ps1`, no ABB, no vendor binaries |
 
 Not tested: actual execution on Windows Server 2022 / PowerShell 5.1. The lab VMs are unreachable from this host. The `install-webstack.ps1` script itself is unchanged and already tested per the course notes.
-
-Known pre-existing issue, outside this cut: `fetch-labkit.ps1 -Offline` switches to an empty temp directory, so `setup.ps1 -Offline` reports the required installers as missing. The class paths use the default or high-assurance download, not `-Offline`. Fix it in a later cut.
 
 ## Decisions and remaining actions
 

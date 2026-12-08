@@ -257,7 +257,9 @@ if ($SourceDir) {
 $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ('sppp-labkit-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Force -Path $tempDir | Out-Null
 $realInstallDir = $installDir
-$installDir = $tempDir
+# Offline mode verifies the real installers folder. Only download/source runs
+# need the temp staging folder, so a bad file never lands half-written.
+if (-not $Offline) { $installDir = $tempDir }
 
 try {
   foreach ($f in $files) { Test-OneFile $f $installDir }

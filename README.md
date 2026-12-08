@@ -93,7 +93,7 @@ C:\lab\
 | Mode | Command | Use |
 |---|---|---|
 | Default | `.\setup.ps1` | GitHub release + vendor HTTPS downloads |
-| Offline verify | `.\setup.ps1 -Offline` | Check an existing `C:\lab\installers` with no network |
+| Offline verify | `.\setup.ps1 -Offline` | Skip vendor downloads and verify the existing `C:\lab\installers`; add `-ZipPath` for a fully offline run |
 | Local kit | `.\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.1.zip -Sha256 <hash>` | Test a release before publishing |
 | Local vendor files | `.\scripts\fetch-labkit.ps1 -SourceDir D:\usb\windows` | USB fallback, same hash checks |
 | Lab-build only | `.\setup.ps1 -SkipVendors` | Copy scripts now, installers later |
