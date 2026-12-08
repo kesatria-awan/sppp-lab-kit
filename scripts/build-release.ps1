@@ -20,7 +20,7 @@
   current setup.ps1, so a release cannot ship with a stale student handout pin.
 
 .PARAMETER Version
-  Release tag written into the file name. Default v1.0.1.
+  Release tag written into the file name. Default v1.0.2.
 
 .PARAMETER OutputDir
   Output folder. Default dist.
@@ -38,14 +38,14 @@
   Confirms that the publisher has checked Synology's terms for this distribution.
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -Version v1.0.1
+  powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -Version v1.0.2
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -Version v1.0.1 -IncludeWindows -WindowsSource D:\usb\windows
+  powershell -ExecutionPolicy Bypass -File .\scripts\build-release.ps1 -Version v1.0.2 -IncludeWindows -WindowsSource D:\usb\windows
 #>
 [CmdletBinding()]
 param(
-  [string]$Version = 'v1.0.1',
+  [string]$Version = 'v1.0.2',
   [string]$OutputDir = 'dist',
   [switch]$IncludeWindows,
   [string]$WindowsSource = '',

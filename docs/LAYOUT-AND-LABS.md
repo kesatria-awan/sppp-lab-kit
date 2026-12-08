@@ -33,7 +33,7 @@ It produces the same two destinations:
 
 The old SMB command remains a valid **offline fallback**. `fetch-labkit.ps1 -SourceDir <folder>` verifies a USB copy with the same hashes.
 
-## Lab 1A replacement (decided; v1.0.1 candidate pending approval)
+## Lab 1A replacement (decided; released in v1.0.1)
 
 Current v5.1 step in Lab 1A:
 
@@ -45,13 +45,13 @@ net use \\<DSM>\lab-installers /delete
 Get-ChildItem C:\lab -Recurse -File | Unblock-File
 ```
 
-Decided replacement, once v1.0.1 is published (the exact student block lives in [`STUDENT-QUICKSTART.md`](STUDENT-QUICKSTART.md)):
+Decided replacement, released in v1.0.1 (the exact student block lives in [`STUDENT-QUICKSTART.md`](STUDENT-QUICKSTART.md)):
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Tag         = 'v1.0.1'
-$SetupSha256 = '4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130'
+$Tag         = 'v1.0.2'
+$SetupSha256 = '7742d170e70d5515315e1ea999caab43e02742fe5f09ebbbbff2bcac2a91d576'
 $Base        = "https://github.com/kesatria-awan/sppp-lab-kit/releases/download/$Tag"
 $Tmp         = Join-Path $env:TEMP "sppp-labkit-$Tag"
 New-Item -ItemType Directory -Force -Path $Tmp | Out-Null

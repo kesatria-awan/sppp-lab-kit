@@ -143,6 +143,7 @@ Nothing needs to change in the kit when Infra Ops publishes the confirmed mappin
 |---|---|
 | PowerShell parser on 7 scripts (pwsh 7.7) | 0 errors |
 | `build-release.ps1` on Linux | Built `dist/sppp-lab-kit-v1.0.1.zip` (~46 KB) + `.sha256`; bootstrap pin gate passed |
+| `build-release.ps1` v1.0.2 (status text and default tag) | Built `dist/sppp-lab-kit-v1.0.2.zip` + `.sha256`; bootstrap pin changed with the default tag and passed |
 | Bootstrap pin gate, wrong pin | Build refused with a mismatch error; no artifact written |
 | Bootstrap pin, wrong value | Wrapper rejected `dist/setup.ps1` before running it |
 | Bundled release (`-IncludeWindows`) | Earlier v1.0.0-tree run: 83.5 MB ZIP with only the four pinned files; ABB excluded; builder unchanged |
@@ -175,6 +176,6 @@ Settled:
 
 Remaining actions:
 
-1. **v1.0.1 publication:** Syafi approves a fresh card for push, tag, and release. `v1.0.0` is already published, but its default path fails.
+1. **v1.0.2 status-text patch:** review the local correction; it also moves the default tag, so the bootstrap pin changes. Push, tag, and release still need their own approval card. `v1.0.1` is published and fixes the `v1.0.0` default path.
 2. **Handout:** print or distribute the reviewed bootstrap pin (and preferably the ZIP pin) from `docs/BOOTSTRAP-TRUST.md`.
 3. **Windows validation:** one fresh Windows Server 2022 / PowerShell 5.1 smoke test on WIN-nn before class. Keep docs staged until it passes.

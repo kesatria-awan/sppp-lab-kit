@@ -21,15 +21,15 @@ No lab VM address, DSM address, password, or participant credential is stored he
 
 ## Quick start (on WIN-&lt;nn&gt;, PowerShell as Administrator)
 
-Tag `v1.0.0` is published, but its default bootstrap path fails because GitHub serves the `.sha256` sidecar as a binary. `v1.0.1` is the local candidate that fixes it; its URLs return 404 until Syafi approves the re-cut. The command below targets `v1.0.1`.
+Tag `v1.0.0` is published, but its default bootstrap path fails because GitHub serves the `.sha256` sidecar as a binary. `v1.0.1` is published and fixes it. The command below targets `v1.0.2`, which corrects this page and moves the default tag. `setup.ps1` changes only in that default, so the bootstrap pin changes: reprint the handout.
 
 The SHA-256 below is the reviewed bootstrap pin. Compare against the value printed in the offline course handout, not against the sidecar on the release page: a replaced release can replace its own sidecar.
 
 ```powershell
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Tag         = 'v1.0.1'
-$SetupSha256 = '4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130'
+$Tag         = 'v1.0.2'
+$SetupSha256 = '7742d170e70d5515315e1ea999caab43e02742fe5f09ebbbbff2bcac2a91d576'
 $Base        = "https://github.com/kesatria-awan/sppp-lab-kit/releases/download/$Tag"
 $Tmp         = Join-Path $env:TEMP "sppp-labkit-$Tag"
 New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
@@ -94,7 +94,7 @@ C:\lab\
 |---|---|---|
 | Default | `.\setup.ps1` | GitHub release + vendor HTTPS downloads |
 | Offline verify | `.\setup.ps1 -Offline` | Skip vendor downloads and verify the existing `C:\lab\installers`; add `-ZipPath` for a fully offline run |
-| Local kit | `.\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.1.zip -Sha256 <hash>` | Test a release before publishing |
+| Local kit | `.\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.2.zip -Sha256 <hash>` | Test a release before publishing |
 | Local vendor files | `.\scripts\fetch-labkit.ps1 -SourceDir D:\usb\windows` | USB fallback, same hash checks |
 | Lab-build only | `.\setup.ps1 -SkipVendors` | Copy scripts now, installers later |
 
@@ -112,11 +112,13 @@ See [`docs/LAYOUT-AND-LABS.md`](docs/LAYOUT-AND-LABS.md) for the full mapping.
 
 ## Repository status
 
-`v1.0.0` was published on 8 Dec 2026 at `kesatria-awan/sppp-lab-kit`. Its default path fails on the binary `.sha256` sidecar, so `v1.0.1` is a **local-only candidate**: not pushed, not tagged, not released. It needs a fresh approval card before publication.
+`v1.0.0` was published on 8 Dec 2026 at `kesatria-awan/sppp-lab-kit`; its default path fails on the binary `.sha256` sidecar. `v1.0.1` was published the same day and fixes that path. `v1.0.2` corrects the release status text and sets the default tag to `v1.0.2`. `setup.ps1` changes only in that default, so the bootstrap pin moved from `4a941a3a...` to `7742d170e70d`; the handout must be reprinted.
 
 Published v1.0.0 (default path broken): `https://github.com/kesatria-awan/sppp-lab-kit/releases/tag/v1.0.0`
 
-Candidate v1.0.1 (local, not live): `https://github.com/kesatria-awan/sppp-lab-kit/releases/tag/v1.0.1`
+Published v1.0.1: `https://github.com/kesatria-awan/sppp-lab-kit/releases/tag/v1.0.1`
+
+v1.0.2 (status text and default tag): `https://github.com/kesatria-awan/sppp-lab-kit/releases/tag/v1.0.2`
 
 ## Licence
 

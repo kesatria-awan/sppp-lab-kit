@@ -2,10 +2,10 @@
 
 Use this on **WIN-nn** (Windows Server 2022, PowerShell 5.1, **Run as Administrator**).
 
-Planned repository: `kesatria-awan/sppp-lab-kit`
-Candidate release tag: `v1.0.1` (local, not published)
+Repository: `kesatria-awan/sppp-lab-kit`
+Release tag: `v1.0.2`
 
-> **Status:** `v1.0.0` is published, but its default path fails because GitHub serves the `.sha256` sidecar as a binary. This `v1.0.1` candidate fixes that. Its URLs return 404 until Syafi approves the re-cut. Until then, use the published v1.0.0 high-assurance ZIP-pin path or the DSM share.
+> **Status:** `v1.0.0` is published, but its default path fails because GitHub serves the `.sha256` sidecar as a binary. `v1.0.1` is published and fixes that. `v1.0.2` corrects this text and sets the default tag, so the reviewed bootstrap pin below changed from `v1.0.1`; use the value in your handout.
 
 ## Trust pin: read this first
 
@@ -13,10 +13,10 @@ The release publishes `setup.ps1` and `setup.ps1.sha256` in the same place. That
 
 The real trust anchor is the **SHA-256 printed in your offline course handout**, taken from a reviewed release. Compare against that value, not against the copy on the release page.
 
-Reviewed draft pin for `v1.0.1`:
+Reviewed pin for `v1.0.2`:
 
 ```text
-4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130
+7742d170e70d5515315e1ea999caab43e02742fe5f09ebbbbff2bcac2a91d576
 ```
 
 If the trainer re-cuts the release, the handout and this value change together. Do not install if they differ.
@@ -28,8 +28,8 @@ Copy this whole block into an elevated PowerShell window. Change `$Tag` and `$Se
 ```powershell
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Tag         = 'v1.0.1'
-$SetupSha256 = '4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130'
+$Tag         = 'v1.0.2'
+$SetupSha256 = '7742d170e70d5515315e1ea999caab43e02742fe5f09ebbbbff2bcac2a91d576'
 $Base        = "https://github.com/kesatria-awan/sppp-lab-kit/releases/download/$Tag"
 $Tmp         = Join-Path $env:TEMP "sppp-labkit-$Tag"
 New-Item -ItemType Directory -Force -Path $Tmp | Out-Null
@@ -45,7 +45,7 @@ if ($Got -ne $SetupSha256.ToLowerInvariant()) {
 powershell -ExecutionPolicy Bypass -File "$Tmp\setup.ps1" -Ref $Tag
 ```
 
-`setup.ps1` then downloads `sppp-lab-kit-v1.0.1.zip` and its `.sha256`, checks them, extracts safely, copies `lab-build` to `C:\lab\build`, fetches the vendor installers into `C:\lab\installers`, and runs `Unblock-File`. No DSM password is needed for this step.
+`setup.ps1` then downloads `sppp-lab-kit-v1.0.2.zip` and its `.sha256`, checks them, extracts safely, copies `lab-build` to `C:\lab\build`, fetches the vendor installers into `C:\lab\installers`, and runs `Unblock-File`. No DSM password is needed for this step.
 
 ## High-assurance path: pin the ZIP too
 
@@ -54,8 +54,8 @@ The step above authenticates `setup.ps1` but lets it verify the ZIP against a sa
 ```powershell
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$Tag         = 'v1.0.1'
-$SetupSha256 = '4a941a3a81e200299837cd9a6a5025224481a4515940073650a571d40e94c130'
+$Tag         = 'v1.0.2'
+$SetupSha256 = '7742d170e70d5515315e1ea999caab43e02742fe5f09ebbbbff2bcac2a91d576'
 $ZipSha256   = '<release ZIP SHA-256 from your handout>'
 $Base        = "https://github.com/kesatria-awan/sppp-lab-kit/releases/download/$Tag"
 $Tmp         = Join-Path $env:TEMP "sppp-labkit-$Tag"

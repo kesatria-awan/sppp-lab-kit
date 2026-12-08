@@ -1,5 +1,7 @@
 * text=auto
-*.ps1 text eol=crlf
+# Shipping scripts are published and hash-pinned as LF bytes; CRLF on
+# checkout changes setup.ps1 and breaks the reviewed bootstrap pin.
+*.ps1 text eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.json text eol=lf

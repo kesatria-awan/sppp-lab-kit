@@ -27,7 +27,7 @@
   GitHub owner/repo. Default kesatria-awan/sppp-lab-kit.
 
 .PARAMETER Ref
-  Release tag. Default v1.0.1.
+  Release tag. Default v1.0.2.
 
 .PARAMETER KitRoot
   Lab root. Default C:\lab. The lab guide assumes C:\lab.
@@ -51,12 +51,12 @@
   powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 .EXAMPLE
-  powershell -ExecutionPolicy Bypass -File .\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.1.zip -Sha256 <hash>
+  powershell -ExecutionPolicy Bypass -File .\setup.ps1 -ZipPath .\dist\sppp-lab-kit-v1.0.2.zip -Sha256 <hash>
 #>
 [CmdletBinding()]
 param(
   [string]$Repo = 'kesatria-awan/sppp-lab-kit',
-  [string]$Ref = 'v1.0.1',
+  [string]$Ref = 'v1.0.2',
   [string]$KitRoot = 'C:\lab',
   [string]$ZipPath = '',
   [string]$Sha256 = '',
